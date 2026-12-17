@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>泰開心~泰有趣~泰好玩 | 曼谷5日行前手冊</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入 Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        thai: {
+                            gold: '#D4AF37',
+                            amber: '#F59E0B',
+                            teal: '#0F766E',
+                            dark: '#134E4A',
+                            bg: '#FFFBEB',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 確保全域基礎字體為 16px，適合手機閱讀 */
+        html, body {
+            font-size: 16px;
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+            scroll-behavior: smooth;
+        }
+        /* 隱藏水平捲軸但保留滑動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 分頁切換動畫 */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 自訂勾選框樣式 */
+        .check-item input:checked + div {
+            text-decoration: line-through;
+            color: #94a3b8;
+        }
+        .check-item input:checked ~ .check-badge {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+    </style>
+</head>
+<body class="text-slate-800 pb-24 max-w-lg mx-auto bg-slate-50 shadow-xl min-h-screen relative">
+
+    <!-- 頂部視覺橫幅 -->
+    <header class="bg-gradient-to-br from-amber-600 via-teal-800 to-slate-900 text-white p-5 rounded-b-3xl shadow-md relative overflow-hidden">
+        <div class="absolute -right-4 -top-4 text-amber-300/20 text-8xl select-none">
+            🐘
+        </div>
+        <div class="relative z-10">
+            <div class="flex items-center justify-between mb-2">
+                <span class="bg-amber-400 text-teal-950 text-xs font-bold px-2.5 py-1 rounded-full tracking-wide">🇹🇭 山富旅遊｜台南高雄8888同好會</span>
+                <span class="text-xs text-amber-200 font-mono">BKK05261224M</span>
+            </div>
+            <h1 class="text-2xl font-black tracking-tight mb-1">泰開心～泰有趣～泰好玩</h1>
+            <p class="text-amber-100 text-base flex items-center gap-2">
+                <i class="fa-regular fa-calendar-check text-amber-300"></i>
+                2026/12/24(四) – 12/28(一)｜高雄出發
+            </p>
+            <p class="text-xs text-teal-100/90 mt-1.5">🙏 Sawasdee ka! 祝您旅途愉快</p>
+        </div>
+    </header>
+
+    <!-- 提示訊息 Toast (取代 alert) -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white px-4 py-2.5 rounded-full text-sm font-medium shadow-lg z-50 transition-all duration-300 opacity-0 pointer-events-none flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">已複製到剪貼簿</span>
+    </div>
+
+    <!-- 主內容區 -->
+    <main class="p-4 space-y-5">
+
+        <!-- ==================== 分頁 1：總覽 ==================== -->
+        <section id="tab-overview" class="tab-content active space-y-4">
+            
+            <!-- 集合資訊提醒卡 -->
+            <div class="bg-amber-50 border-l-4 border-amber-500 rounded-2xl p-4 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <div class="bg-amber-500 text-white w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg mt-0.5">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-amber-900 text-lg">集合時間與地點</h2>
+                        <p class="text-amber-800 font-bold mt-1">2026/12/24 (四) 中午 12:00</p>
+                        <p class="text-slate-700 mt-0.5">高雄小港國際機場「中華航空團體櫃台」</p>
+                        <p class="text-sm text-amber-700 mt-1"><i class="fa-solid fa-tag mr-1"></i> 行李牌將於機場現場發放</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 航班資訊卡 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-plane-departure text-teal-600"></i> 航班資訊（中華航空）
+                </h2>
+                
+                <!-- 去程 -->
+                <div class="bg-slate-50 rounded-xl p-3.5 mb-3">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="bg-teal-600 text-white text-xs font-bold px-2 py-0.5 rounded">去程 12/24 (四)</span>
+                        <span class="font-bold text-teal-700">CI839</span>
+                    </div>
+                    <div class="flex items-center justify-between text-center">
+                        <div class="text-left">
+                            <div class="text-xl font-black text-slate-900">14:45</div>
+                            <div class="text-sm text-slate-600">高雄小港</div>
+                        </div>
+                        <div class="flex-1 px-3 flex flex-col items-center">
+                            <div class="w-full h-0.5 bg-slate-300 relative my-1">
+                                <i class="fa-solid fa-plane text-teal-600 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-50 px-1 text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xl font-black text-slate-900">17:35</div>
+                            <div class="text-sm text-slate-600">曼谷蘇凡納布</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 回程 -->
+                <div class="bg-slate-50 rounded-xl p-3.5">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="bg-slate-600 text-white text-xs font-bold px-2 py-0.5 rounded">回程 12/28 (一)</span>
+                        <span class="font-bold text-teal-700">CI840</span>
+                    </div>
+                    <div class="flex items-center justify-between text-center">
+                        <div class="text-left">
+                            <div class="text-xl font-black text-slate-900">18:35</div>
+                            <div class="text-sm text-slate-600">曼谷蘇凡納布</div>
+                        </div>
+                        <div class="flex-1 px-3 flex flex-col items-center">
+                            <div class="w-full h-0.5 bg-slate-300 relative my-1">
+                                <i class="fa-solid fa-plane text-slate-500 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-slate-50 px-1 text-sm"></i>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-xl font-black text-slate-900">22:55</div>
+                            <div class="text-sm text-slate-600">高雄小港</div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-sm text-slate-500 mt-3 text-center">
+                    <i class="fa-solid fa-suitcase-rolling text-amber-500 mr-1"></i>
+                    免費託運 1件 23kg ｜ 隨身手提 1件 7kg
+                </p>
+            </div>
+
+            <!-- 聯絡窗口 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-phone-volume text-teal-600"></i> 服務團隊聯絡電話
+                </h2>
+                <div class="space-y-3">
+                    <a href="tel:0937321075" class="flex items-center justify-between bg-slate-50 hover:bg-teal-50 p-3 rounded-xl transition active:scale-95">
+                        <div>
+                            <div class="text-sm text-slate-500">領隊</div>
+                            <div class="font-bold text-slate-900 text-lg">蔡柏綸</div>
+                        </div>
+                        <div class="bg-teal-600 text-white px-3.5 py-2 rounded-xl font-bold flex items-center gap-2 text-sm shadow-sm">
+                            <i class="fa-solid fa-phone"></i> 0937-321075
+                        </div>
+                    </a>
+                    <a href="tel:0916986329" class="flex items-center justify-between bg-slate-50 hover:bg-teal-50 p-3 rounded-xl transition active:scale-95">
+                        <div>
+                            <div class="text-sm text-slate-500">服務人員</div>
+                            <div class="font-bold text-slate-900 text-lg">郭以諾</div>
+                        </div>
+                        <div class="bg-teal-600 text-white px-3.5 py-2 rounded-xl font-bold flex items-center gap-2 text-sm shadow-sm">
+                            <i class="fa-solid fa-phone"></i> 0916-986329
+                        </div>
+                    </a>
+                    <a href="tel:0983215129" class="flex items-center justify-between bg-slate-50 hover:bg-teal-50 p-3 rounded-xl transition active:scale-95">
+                        <div>
+                            <div class="text-sm text-slate-500">送機人員</div>
+                            <div class="font-bold text-slate-900 text-lg">楊小姐</div>
+                        </div>
+                        <div class="bg-teal-600 text-white px-3.5 py-2 rounded-xl font-bold flex items-center gap-2 text-sm shadow-sm">
+                            <i class="fa-solid fa-phone"></i> 0983-215129
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 住宿飯店 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-hotel text-teal-600"></i> 4晚連續住宿資訊
+                </h2>
+                <div class="space-y-2">
+                    <h3 class="font-bold text-lg text-teal-800">Somerset Rama 9 Bangkok</h3>
+                    <p class="text-slate-600">曼谷拉瑪九世索梅塞酒店</p>
+                    <p class="text-sm text-slate-500 bg-slate-50 p-2.5 rounded-lg">
+                        <i class="fa-solid fa-location-dot text-rose-500 mr-1"></i>
+                        9 Rama IX Rd, Huai Khwang, Bangkok
+                    </p>
+                    <div class="flex gap-2 pt-2">
+                        <a href="tel:+6622391999" class="flex-1 bg-slate-100 text-slate-800 font-bold py-2.5 rounded-xl text-center text-sm active:bg-slate-200">
+                            <i class="fa-solid fa-phone mr-1"></i> +66 2 239 1999
+                        </a>
+                        <button onclick="copyText('Somerset Rama 9 Bangkok, 9 Rama IX Rd, Huai Khwang, Bangkok', '飯店地址已複製')" class="flex-1 bg-amber-100 text-amber-900 font-bold py-2.5 rounded-xl text-center text-sm active:bg-amber-200">
+                            <i class="fa-regular fa-copy mr-1"></i> 複製地址
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 2：行程 ==================== -->
+        <section id="tab-itinerary" class="tab-content space-y-4">
+            <!-- 天數快速切換膠囊 -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 sticky top-0 bg-slate-50/95 backdrop-blur z-20 pt-1">
+                <button onclick="selectDay(1)" class="day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-teal-700 text-white shadow-sm" data-day="1">D1 12/24</button>
+                <button onclick="selectDay(2)" class="day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-white text-slate-600 border border-slate-200" data-day="2">D2 12/25</button>
+                <button onclick="selectDay(3)" class="day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-white text-slate-600 border border-slate-200" data-day="3">D3 12/26</button>
+                <button onclick="selectDay(4)" class="day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-white text-slate-600 border border-slate-200" data-day="4">D4 12/27</button>
+                <button onclick="selectDay(5)" class="day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-white text-slate-600 border border-slate-200" data-day="5">D5 12/28</button>
+            </div>
+
+            <!-- DAY 1 -->
+            <div id="day-1" class="day-card space-y-4">
+                <div class="bg-gradient-to-r from-teal-600 to-teal-700 text-white p-4 rounded-2xl shadow-sm">
+                    <div class="text-teal-200 text-sm font-bold">DAY 1｜2026/12/24 (四)</div>
+                    <h2 class="text-xl font-black mt-0.5">高雄 / 曼谷 → 喬德夜市</h2>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-plane-arrival mr-1.5 text-amber-500"></i>抵達曼谷</h3>
+                        <p class="text-slate-600 leading-relaxed">搭乘直飛航班前往泰國曼谷，體驗豐富宗教文化、傳統廟宇與新舊市容強烈對比的迷人城市。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-utensils mr-1.5 text-amber-500"></i>Jodd Fairs Ratchada 喬德夜市</h3>
+                        <p class="text-slate-600 leading-relaxed">曼谷最潮、最有氣氛的露天夜市，白色帳篷海在夜色中閃爍，是初訪曼谷最難忘的第一印象。</p>
+                    </div>
+                    <!-- 餐食與住宿 -->
+                    <div class="bg-slate-50 rounded-xl p-3.5 space-y-2 text-sm">
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">早餐：</span><span>敬請自理</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">午餐：</span><span>機上餐飲</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">晚餐：</span><span>醉心泰式風味餐 (THB 300)</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">住宿：</span><span class="font-bold text-teal-700">Somerset Rama 9 Bangkok</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 2 -->
+            <div id="day-2" class="day-card hidden space-y-4">
+                <div class="bg-gradient-to-r from-teal-600 to-teal-700 text-white p-4 rounded-2xl shadow-sm">
+                    <div class="text-teal-200 text-sm font-bold">DAY 2｜2026/12/25 (五)</div>
+                    <h2 class="text-xl font-black mt-0.5">水上市場・鐵道市場・泡泡咖啡・人妖秀</h2>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-sailboat mr-1.5 text-amber-500"></i>丹能莎朵水上市場 (含遊船)</h3>
+                        <p class="text-slate-600 leading-relaxed">東方威尼斯起源，彩色木筏載滿水果穿梭綠色運河，體驗最接近泰人傳統的水上生活型態。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-train mr-1.5 text-amber-500"></i>美功鐵道市場</h3>
+                        <p class="text-slate-600 leading-relaxed">全泰最驚奇奇景！火車一天數次穿越市集正中央，攤販熟練收起遮雨棚讓火車通過。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-mug-saucer mr-1.5 text-amber-500"></i>Bubble in the Forest Cafe</h3>
+                        <p class="text-slate-600 leading-relaxed">網美水上泡泡咖啡廳（<span class="text-amber-600 font-bold">贈送飲品一杯</span>），宛如馬爾地夫水上屋，讓您拍好拍滿。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-masks-theater mr-1.5 text-amber-500"></i>金東尼人妖秀 (升等VIP席)</h3>
+                        <p class="text-slate-600 leading-relaxed">曼谷經典夜間娛樂，華麗精緻服飾、絢麗舞台燈光，約一小時的精彩歌舞視覺饗宴。</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 space-y-2 text-sm">
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">早餐：</span><span>飯店內自助餐</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">午餐：</span><span>環丹能泰式餐 (THB 400)</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">晚餐：</span><span>方便逛街，敬請自理</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">住宿：</span><span class="font-bold text-teal-700">Somerset Rama 9 Bangkok</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 3 -->
+            <div id="day-3" class="day-card hidden space-y-4">
+                <div class="bg-gradient-to-r from-teal-600 to-teal-700 text-white p-4 rounded-2xl shadow-sm">
+                    <div class="text-teal-200 text-sm font-bold">DAY 3｜2026/12/26 (六)</div>
+                    <h2 class="text-xl font-black mt-0.5">暹羅古城・三頭象神・彩虹自助餐</h2>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-landmark mr-1.5 text-amber-500"></i>暹羅 76 府古城</h3>
+                        <p class="text-slate-600 leading-relaxed">「全球最大戶外博物館」，依泰國國土形狀設計，縮小或原比例重建全泰76府古蹟，也是泰劇《天生一對》取景地。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-chess-rook mr-1.5 text-amber-500"></i>三頭象神博物館</h3>
+                        <p class="text-slate-600 leading-relaxed">壯觀的粉紅色建築上方佇立超霸氣三頭象神，內部則有如歐洲古典宮廷般的彩繪玻璃穹頂。</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 space-y-2 text-sm">
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">早餐：</span><span>飯店內自助餐</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">午餐：</span><span>古城自助餐</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">晚餐：</span><span>彩虹雲霄自助餐 (THB 900)</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">住宿：</span><span class="font-bold text-teal-700">Somerset Rama 9 Bangkok</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 4 -->
+            <div id="day-4" class="day-card hidden space-y-4">
+                <div class="bg-gradient-to-r from-teal-600 to-teal-700 text-white p-4 rounded-2xl shadow-sm">
+                    <div class="text-teal-200 text-sm font-bold">DAY 4｜2026/12/27 (日)</div>
+                    <h2 class="text-xl font-black mt-0.5">鄭王廟・ICONSIAM・夜遊湄南河</h2>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-gopuram mr-1.5 text-amber-500"></i>鄭王廟 (特別安排泰服體驗)</h3>
+                        <p class="text-slate-600 leading-relaxed">「曼谷艾菲爾鐵塔」，10泰銖硬幣上的地標，主塔貼滿貝殼與瓷器碎片，陽光下閃耀莊嚴光彩。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-bag-shopping mr-1.5 text-amber-500"></i>ICONSIAM 暹羅天地</h3>
+                        <p class="text-slate-600 leading-relaxed">世界唯一室內水上市場，集結500間品牌、泰國首間高島屋、Apple Store 與泡泡瑪特旗艦店。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-ship mr-1.5 text-amber-500"></i>白蘭花號夜遊湄南河</h3>
+                        <p class="text-slate-600 leading-relaxed">360度全視角欣賞兩岸夜景，享用豐盛船上自助餐（含啤酒暢飲）並欣賞現場歌舞與人妖秀。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-store mr-1.5 text-amber-500"></i>河濱亞洲夜市 ASIATIQUE</h3>
+                        <p class="text-slate-600 leading-relaxed">殖民地風格河畔市集，可購買 NARAYA 曼谷包、手工藝品與品嚐各式泰國小吃。</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 space-y-2 text-sm">
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">早餐：</span><span>飯店內自助餐</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">午餐：</span><span>泰式風味餐 (THB 350)</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">晚餐：</span><span>船上自助餐 THB 700 (含啤酒暢飲)</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">住宿：</span><span class="font-bold text-teal-700">Somerset Rama 9 Bangkok</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DAY 5 -->
+            <div id="day-5" class="day-card hidden space-y-4">
+                <div class="bg-gradient-to-r from-teal-600 to-teal-700 text-white p-4 rounded-2xl shadow-sm">
+                    <div class="text-teal-200 text-sm font-bold">DAY 5｜2026/12/28 (一)</div>
+                    <h2 class="text-xl font-black mt-0.5">四面佛・Central World・BIG C → 返台</h2>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-hands-praying mr-1.5 text-amber-500"></i>四面佛 (大梵天王)</h3>
+                        <p class="text-slate-600 leading-relaxed">順時針方向參拜：第一面求生意、第二面求愛情、第三面求錢財、第四面求平安。記得每面都要說一次相同願望並稟告還願方式。</p>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div>
+                        <h3 class="font-bold text-teal-800 text-lg mb-1"><i class="fa-solid fa-cart-shopping mr-1.5 text-amber-500"></i>Central World + BIG C 大採購</h3>
+                        <p class="text-slate-600 leading-relaxed">東南亞最大時尚百貨商圈之一，必逛泰絲、NARAYA 曼谷包，並前往對面 BIG C 採買伴手禮，結束後前往機場搭機返台。</p>
+                    </div>
+                    <div class="bg-slate-50 rounded-xl p-3.5 space-y-2 text-sm">
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">早餐：</span><span>飯店內用</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">午餐：</span><span>方便逛街，敬請自理</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">晚餐：</span><span>機上簡餐</span></div>
+                        <div class="flex"><span class="font-bold text-slate-500 w-16 shrink-0">住宿：</span><span class="font-bold text-teal-700">溫暖的家</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 3：行李海關 ==================== -->
+        <section id="tab-baggage" class="tab-content space-y-4">
+            <!-- 行李額度 -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center">
+                    <div class="text-teal-600 text-3xl mb-1"><i class="fa-solid fa-suitcase"></i></div>
+                    <div class="font-bold text-slate-900">託運行李</div>
+                    <div class="text-2xl font-black text-teal-700 my-0.5">23 kg</div>
+                    <div class="text-xs text-slate-500">限1件 / 三邊和≦158cm</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100 text-center">
+                    <div class="text-amber-500 text-3xl mb-1"><i class="fa-solid fa-briefcase"></i></div>
+                    <div class="font-bold text-slate-900">手提行李</div>
+                    <div class="text-2xl font-black text-amber-600 my-0.5">7 kg</div>
+                    <div class="text-xs text-slate-500">限1件 / 三邊和≦115cm</div>
+                </div>
+            </div>
+
+            <!-- 隨身 vs 託運 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                <div>
+                    <h3 class="font-bold text-emerald-700 text-lg flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-circle-check"></i> 務必「隨身攜帶」
+                    </h3>
+                    <ul class="space-y-1.5 text-slate-700 list-disc pl-5">
+                        <li><span class="font-bold">護照正本</span>、錢包、貴重物品</li>
+                        <li><span class="font-bold">行動電源、備用鋰電池</span>（嚴禁託運！）</li>
+                        <li>攜帶型電器（電風扇、相機等）</li>
+                        <li>隨身藥品（處方藥/外用藥）</li>
+                        <li>傳統打火機（每人限1個，禁藍焰）</li>
+                        <li>液體/凝膠/噴霧：單瓶≦100ml，需裝入20×20cm透明夾鏈袋（總量≦1000ml）</li>
+                    </ul>
+                </div>
+                <hr class="border-slate-100">
+                <div>
+                    <h3 class="font-bold text-blue-700 text-lg flex items-center gap-2 mb-2">
+                        <i class="fa-solid fa-suitcase-rolling"></i> 務必「放入託運」
+                    </h3>
+                    <p class="text-slate-700">水果刀、萬用刀、刮鬍刀（含刀片）、指甲刀、開瓶器、剪刀（刀刃超過6公分）、雙折傘、相機腳架、超過100ml的液體與噴霧。</p>
+                </div>
+                <hr class="border-slate-100">
+                <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+                    <h3 class="font-bold text-rose-700 text-lg flex items-center gap-2 mb-1.5">
+                        <i class="fa-solid fa-ban"></i> 嚴格禁止攜帶
+                    </h3>
+                    <ul class="space-y-1 text-rose-800 list-disc pl-5 text-sm">
+                        <li><span class="font-bold">電子菸、加熱菸 (IQOS)</span> 及所有配件煙彈（泰國全面禁止！）</li>
+                        <li><span class="font-bold">大麻及相關製品</span>（禁止攜帶出入境）</li>
+                        <li><span class="font-bold">肉類製品</span>（禁止帶回台灣，違者重罰！）</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 海關免稅與現金規定 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-passport text-teal-600"></i> 台灣與泰國海關規定
+                </h2>
+                <div class="space-y-2.5 text-slate-700">
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold">新台幣現金上限</span>
+                        <span class="font-bold text-teal-700">NT$ 100,000</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold">外幣現金申報門檻</span>
+                        <span class="font-bold text-teal-700">USD 10,000 等值</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                        <span class="font-bold">台灣入境免稅(年滿18/20)</span>
+                        <span class="font-bold text-teal-700 text-right">酒 1.5L / 菸 1條(200支)</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-amber-50 p-3 rounded-xl border border-amber-200">
+                        <span class="font-bold text-amber-900">泰國入境財力抽查</span>
+                        <span class="font-bold text-amber-800 text-right text-sm">每人 20,000 泰銖<br>每家庭 40,000 泰銖</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 4：須知 ==================== -->
+        <section id="tab-info" class="tab-content space-y-4">
+            <!-- 實用速查 -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="text-teal-600 text-xl mb-1"><i class="fa-regular fa-clock"></i> 時差</div>
+                    <div class="font-bold text-slate-900 text-lg">慢台灣 1 小時</div>
+                    <div class="text-xs text-slate-500 mt-0.5">台灣 10:00 = 泰國 09:00</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="text-amber-500 text-xl mb-1"><i class="fa-solid fa-plug"></i> 電壓插座</div>
+                    <div class="font-bold text-slate-900 text-lg">220V / 50Hz</div>
+                    <div class="text-xs text-slate-500 mt-0.5">雙孔扁插通用免轉接</div>
+                </div>
+            </div>
+
+            <!-- 小費參考 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-coins text-amber-500"></i> 小費支付參考標準
+                </h2>
+                <div class="space-y-2.5 text-slate-700">
+                    <div class="flex justify-between items-center border-b border-slate-50 pb-2">
+                        <span>行李小費（每人每件）</span>
+                        <span class="font-bold text-teal-700">20 泰銖</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-50 pb-2">
+                        <span>房間小費（每日床頭）</span>
+                        <span class="font-bold text-teal-700">20–50 泰銖</span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-slate-50 pb-2">
+                        <span>按摩服務（每小時）</span>
+                        <span class="font-bold text-teal-700">50–100 泰銖</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span>司機/船夫/大象</span>
+                        <span class="font-bold text-teal-700">20 泰銖</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 泰銖換算小工具 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <h2 class="font-bold text-slate-900 text-lg flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-money-bill-wave text-emerald-600"></i> 泰銖面額速覽 (匯率約 1:0.9)
+                </h2>
+                <div class="grid grid-cols-3 gap-2 text-center text-sm mb-3">
+                    <div class="bg-emerald-50 p-2 rounded-xl border border-emerald-100">
+                        <div class="font-bold text-emerald-800">20 THB</div>
+                        <div class="text-xs text-slate-500">約 NT$ 18–20</div>
+                    </div>
+                    <div class="bg-blue-50 p-2 rounded-xl border border-blue-100">
+                        <div class="font-bold text-blue-800">50 THB</div>
+                        <div class="text-xs text-slate-500">約 NT$ 45</div>
+                    </div>
+                    <div class="bg-rose-50 p-2 rounded-xl border border-rose-100">
+                        <div class="font-bold text-rose-800">100 THB</div>
+                        <div class="text-xs text-slate-500">約 NT$ 90</div>
+                    </div>
+                    <div class="bg-purple-50 p-2 rounded-xl border border-purple-100">
+                        <div class="font-bold text-purple-800">500 THB</div>
+                        <div class="text-xs text-slate-500">約 NT$ 450</div>
+                    </div>
+                    <div class="bg-amber-50 p-2 rounded-xl border border-amber-100 col-span-2">
+                        <div class="font-bold text-amber-800">1,000 THB</div>
+                        <div class="text-xs text-slate-500">約 NT$ 900 (部分小店不收)</div>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500"><i class="fa-solid fa-circle-info mr-1"></i>建議多準備 20、50、100 泰銖小面額紙鈔，方便購物與給小費。</p>
+            </div>
+
+            <!-- 緊急聯絡 -->
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-2">
+                <h2 class="font-bold text-rose-800 text-lg flex items-center gap-2">
+                    <i class="fa-solid fa-truck-medical"></i> 旅外緊急聯絡方式
+                </h2>
+                <a href="tel:080008850885" class="block bg-white p-3 rounded-xl border border-rose-100 font-bold text-rose-700 flex justify-between items-center">
+                    <span>急難救助中心(免付費)</span>
+                    <span>0800-0885-0885</span>
+                </a>
+                <a href="tel:+886225119266" class="block bg-white p-3 rounded-xl border border-rose-100 font-bold text-slate-700 flex justify-between items-center">
+                    <span>急難救助備援專線</span>
+                    <span>+886-2-2511-9266</span>
+                </a>
+                <a href="tel:191" class="block bg-white p-3 rounded-xl border border-rose-100 font-bold text-slate-700 flex justify-between items-center">
+                    <span>泰國當地報警專線</span>
+                    <span>191</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 5：清單 ==================== -->
+        <section id="tab-checklist" class="tab-content space-y-4">
+            <div class="bg-teal-700 text-white p-4 rounded-2xl shadow-sm flex justify-between items-center">
+                <div>
+                    <h2 class="font-bold text-lg">互動式行前準備清單</h2>
+                    <p class="text-teal-200 text-sm">勾選進度會自動儲存在手機</p>
+                </div>
+                <button onclick="resetChecklist()" class="bg-teal-800 hover:bg-teal-900 px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                    重設全部
+                </button>
+            </div>
+
+            <!-- 證件與財物 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-2"><i class="fa-solid fa-passport text-teal-600 mr-1.5"></i>護照・重要文件・財物</h3>
+                <div class="space-y-3" id="checklist-container-1">
+                    <!-- JS 動態渲染 -->
+                </div>
+            </div>
+
+            <!-- 3C 與網路 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-2"><i class="fa-solid fa-mobile-screen-button text-teal-600 mr-1.5"></i>3C・充電・網路</h3>
+                <div class="space-y-3" id="checklist-container-2"></div>
+            </div>
+
+            <!-- 盥洗與衣物 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <h3 class="font-bold text-slate-900 text-lg border-b border-slate-100 pb-2"><i class="fa-solid fa-shirt text-teal-600 mr-1.5"></i>盥洗・藥品・衣物</h3>
+                <div class="space-y-3" id="checklist-container-3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 分頁 6：泰銖換算 ==================== -->
+        <section id="tab-currency" class="tab-content space-y-4">
+            <div class="bg-gradient-to-r from-amber-500 to-teal-700 text-white p-4 rounded-2xl shadow-sm">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h2 class="font-black text-xl flex items-center gap-2">💱 泰銖即時換算</h2>
+                        <p class="text-amber-100 text-sm mt-0.5">參考匯率：1 THB = 0.97 TWD</p>
+                    </div>
+                    <button onclick="clearCurrency()" class="bg-white/20 hover:bg-white/30 px-3 py-1.5 rounded-xl text-xs font-bold transition">
+                        清除
+                    </button>
+                </div>
+            </div>
+
+            <!-- 雙向換算輸入區 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-4">
+                <!-- 泰銖輸入 -->
+                <div>
+                    <label for="input-thb" class="block text-sm font-bold text-slate-600 mb-1.5">🇹🇭 泰銖 (THB)</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">฿</span>
+                        <input id="input-thb" type="number" inputmode="decimal" placeholder="請輸入泰銖金額" oninput="convertCurrency('THB')"
+                            class="w-full pl-9 pr-4 py-3 text-xl font-black text-teal-800 bg-amber-50/60 border-2 border-amber-200 rounded-xl focus:outline-none focus:border-teal-600 transition">
+                    </div>
+                </div>
+
+                <!-- 箭頭分隔 -->
+                <div class="flex items-center justify-center text-amber-500">
+                    <div class="h-px bg-slate-100 flex-1"></div>
+                    <span class="px-3 text-lg"><i class="fa-solid fa-right-left rotate-90"></i></span>
+                    <div class="h-px bg-slate-100 flex-1"></div>
+                </div>
+
+                <!-- 台幣輸入 -->
+                <div>
+                    <label for="input-twd" class="block text-sm font-bold text-slate-600 mb-1.5">🇹🇼 新台幣 (TWD)</label>
+                    <div class="relative">
+                        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-bold">NT$</span>
+                        <input id="input-twd" type="number" inputmode="decimal" placeholder="請輸入新台幣金額" oninput="convertCurrency('TWD')"
+                            class="w-full pl-12 pr-4 py-3 text-xl font-black text-slate-800 bg-slate-50 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-teal-600 transition">
+                    </div>
+                </div>
+
+                <!-- 常用泰銖快捷鍵 -->
+                <div>
+                    <div class="text-xs font-bold text-slate-500 mb-2">快速點選常用泰銖金額：</div>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button onclick="setQuickTHB(20)" class="bg-emerald-50 text-emerald-800 font-bold py-2 rounded-xl border border-emerald-200 text-sm active:scale-95 transition">฿20</button>
+                        <button onclick="setQuickTHB(50)" class="bg-blue-50 text-blue-800 font-bold py-2 rounded-xl border border-blue-200 text-sm active:scale-95 transition">฿50</button>
+                        <button onclick="setQuickTHB(100)" class="bg-rose-50 text-rose-800 font-bold py-2 rounded-xl border border-rose-200 text-sm active:scale-95 transition">฿100</button>
+                        <button onclick="setQuickTHB(200)" class="bg-slate-50 text-slate-700 font-bold py-2 rounded-xl border border-slate-200 text-sm active:scale-95 transition">฿200</button>
+                        <button onclick="setQuickTHB(500)" class="bg-purple-50 text-purple-800 font-bold py-2 rounded-xl border border-purple-200 text-sm active:scale-95 transition">฿500</button>
+                        <button onclick="setQuickTHB(1000)" class="bg-amber-50 text-amber-800 font-bold py-2 rounded-xl border border-amber-200 text-sm active:scale-95 transition">฿1,000</button>
+                        <button onclick="setQuickTHB(2000)" class="bg-teal-50 text-teal-800 font-bold py-2 rounded-xl border border-teal-200 text-sm active:scale-95 transition">฿2,000</button>
+                        <button onclick="setQuickTHB(5000)" class="bg-indigo-50 text-indigo-800 font-bold py-2 rounded-xl border border-indigo-200 text-sm active:scale-95 transition">฿5,000</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 常見金額對照表 -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <h3 class="font-bold text-slate-900 text-base mb-3 pb-2 border-b border-slate-100">
+                    <i class="fa-solid fa-table-list text-teal-600 mr-1.5"></i>常用金額對照（1 : 0.97）
+                </h3>
+                <div class="grid grid-cols-2 gap-2.5 text-sm">
+                    <div class="flex justify-between bg-slate-50 px-3 py-2 rounded-xl"><span class="font-bold text-teal-700">20 ฿</span><span>≈ NT$ 19</span></div>
+                    <div class="flex justify-between bg-slate-50 px-3 py-2 rounded-xl"><span class="font-bold text-teal-700">50 ฿</span><span>≈ NT$ 49</span></div>
+                    <div class="flex justify-between bg-slate-50 px-3 py-2 rounded-xl"><span class="font-bold text-teal-700">100 ฿</span><span>≈ NT$ 97</span></div>
+                    <div class="flex justify-between bg-slate-50 px-3 py-2 rounded-xl"><span class="font-bold text-teal-700">300 ฿</span><span>≈ NT$ 291</span></div>
+                    <div class="flex justify-between bg-slate-50 px-3 py-2 rounded-xl"><span class="font-bold text-teal-700">500 ฿</span><span>≈ NT$ 485</span></div>
+                    <div class="flex justify-between bg-slate-50 px-3 py-2 rounded-xl"><span class="font-bold text-teal-700">1,000 ฿</span><span>≈ NT$ 970</span></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部固定導覽列 (適合單手操作) -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg bg-amber-50/95 backdrop-blur border-t-2 border-amber-200 px-1 py-2 flex justify-around items-center z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+        <button onclick="switchTab('overview')" class="nav-btn flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-teal-700 font-bold" data-tab="overview">
+            <span class="text-xl leading-none mb-1">🛕</span>
+            <span class="text-[11px]">總覽</span>
+        </button>
+        <button onclick="switchTab('itinerary')" class="nav-btn flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-slate-500" data-tab="itinerary">
+            <span class="text-xl leading-none mb-1">🐘</span>
+            <span class="text-[11px]">行程</span>
+        </button>
+        <button onclick="switchTab('baggage')" class="nav-btn flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-slate-500" data-tab="baggage">
+            <span class="text-xl leading-none mb-1">🧳</span>
+            <span class="text-[11px]">行李</span>
+        </button>
+        <button onclick="switchTab('currency')" class="nav-btn flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-slate-500" data-tab="currency">
+            <span class="text-xl leading-none mb-1">💱</span>
+            <span class="text-[11px]">換算</span>
+        </button>
+        <button onclick="switchTab('info')" class="nav-btn flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-slate-500" data-tab="info">
+            <span class="text-xl leading-none mb-1">🇹🇭</span>
+            <span class="text-[11px]">須知</span>
+        </button>
+        <button onclick="switchTab('checklist')" class="nav-btn flex flex-col items-center justify-center flex-1 py-1 rounded-xl text-slate-500" data-tab="checklist">
+            <span class="text-xl leading-none mb-1">✅</span>
+            <span class="text-[11px]">清單</span>
+        </button>
+    </nav>
+
+    <script>
+        // 匯率設定：1 泰銖 = 0.97 新台幣
+        const THB_TO_TWD_RATE = 0.97;
+
+        function convertCurrency(source) {
+            const thbInput = document.getElementById('input-thb');
+            const twdInput = document.getElementById('input-twd');
+
+            if (source === 'THB') {
+                const val = parseFloat(thbInput.value);
+                twdInput.value = isNaN(val) ? '' : Math.round(val * THB_TO_TWD_RATE * 100) / 100;
+            } else {
+                const val = parseFloat(twdInput.value);
+                thbInput.value = isNaN(val) ? '' : Math.round((val / THB_TO_TWD_RATE) * 100) / 100;
+            }
+        }
+
+        function setQuickTHB(amount) {
+            document.getElementById('input-thb').value = amount;
+            convertCurrency('THB');
+        }
+
+        function clearCurrency() {
+            document.getElementById('input-thb').value = '';
+            document.getElementById('input-twd').value = '';
+        }
+
+        // 切換主分頁邏輯
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.tab === tabId) {
+                    btn.classList.add('text-teal-700', 'font-bold');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('text-teal-700', 'font-bold');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 切換行程天數
+        function selectDay(day) {
+            document.querySelectorAll('.day-card').forEach(el => el.classList.add('hidden'));
+            document.getElementById('day-' + day).classList.remove('hidden');
+
+            document.querySelectorAll('.day-pill').forEach(pill => {
+                if(Number(pill.dataset.day) === day) {
+                    pill.className = 'day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-teal-700 text-white shadow-sm';
+                } else {
+                    pill.className = 'day-pill shrink-0 px-4 py-2 rounded-full font-bold text-sm transition bg-white text-slate-600 border border-slate-200';
+                }
+            });
+        }
+
+        // 複製文字與顯示 Toast (避免使用 alert)
+        function copyText(text, msg) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(msg);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 2200);
+        }
+
+        // 準備清單資料
+        const checklistData = {
+            1: [
+                { id: 'c1', text: '護照正本（效期需 6 個月以上）' },
+                { id: 'c2', text: '泰銖現金 / 信用卡（注意財力抽查規定）' },
+                { id: 'c3', text: '電子機票、保險資料備份' }
+            ],
+            2: [
+                { id: 'c4', text: '手機、充電線' },
+                { id: 'c5', text: '行動電源（務必隨身攜帶）' },
+                { id: 'c6', text: '下載 Google Maps 離線地圖 / 翻譯 App' },
+                { id: 'c7', text: '5天吃到飽實體上網卡（贈送）' }
+            ],
+            3: [
+                { id: 'c8', text: '牙刷、牙膏、拖鞋、個人盥洗用品（環保政策）' },
+                { id: 'c9', text: '個人常用藥品（感冒、腸胃、過敏、止痛）' },
+                { id: 'c10', text: '防曬乳 (SPF50+)、太陽眼鏡、遮陽帽' },
+                { id: 'c11', text: '薄外套 / 防曬外套、輕便折疊傘' },
+                { id: 'c12', text: '透氣夏季衣物、好走的鞋' },
+                { id: 'c13', text: '寺廟服裝（有袖上衣、長褲或過膝裙）' }
+            ]
+        };
+
+        // 渲染並讀取 LocalStorage 勾選狀態
+        function renderChecklist() {
+            const saved = JSON.parse(localStorage.getItem('bkk2026_checklist') || '{}');
+            [1, 2, 3].forEach(group => {
+                const container = document.getElementById(`checklist-container-${group}`);
+                container.innerHTML = checklistData[group].map(item => `
+                    <label class="check-item flex items-start gap-3 cursor-pointer select-none">
+                        <input type="checkbox" class="sr-only" ${saved[item.id] ? 'checked' : ''} onchange="toggleCheck('${item.id}', this.checked)">
+                        <span class="check-badge w-6 h-6 rounded-lg border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 text-transparent transition-colors">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </span>
+                        <div class="text-slate-700 leading-snug transition-colors">${item.text}</div>
+                    </label>
+                `).join('');
+            });
+        }
+
+        function toggleCheck(id, isChecked) {
+            const saved = JSON.parse(localStorage.getItem('bkk2026_checklist') || '{}');
+            saved[id] = isChecked;
+            localStorage.setItem('bkk2026_checklist', JSON.stringify(saved));
+        }
+
+        function resetChecklist() {
+            localStorage.removeItem('bkk2026_checklist');
+            renderChecklist();
+            showToast('清單已重設');
+        }
+
+        // 初始化
+        window.onload = () => {
+            renderChecklist();
+        };
+    </script>
+</body>
+</html>
